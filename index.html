@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pipe Slope Calculator — Support</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAFAF8;
+      --surface: #FFFFFF;
+      --text: #1A1A1A;
+      --text-secondary: #6B6B6B;
+      --accent: #0A84FF;
+      --accent-soft: #E8F2FF;
+      --border: #E8E8E6;
+      --radius: 14px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 80px 24px 120px;
+    }
+
+    /* ── Header ── */
+    .header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .app-icon {
+      width: 88px;
+      height: 88px;
+      border-radius: 20px;
+      margin: 0 auto 24px;
+      display: block;
+      box-shadow: 0 8px 32px rgba(10, 132, 255, 0.2);
+    }
+
+    .header h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 700;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .header .tagline {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      font-weight: 300;
+    }
+
+    /* ── Contact card ── */
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-bottom: 32px;
+    }
+
+    .contact-card h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .contact-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .email-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .email-link:hover {
+      background: #D4E8FF;
+      transform: translateY(-1px);
+    }
+
+    .email-link svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* ── FAQ ── */
+    .faq { margin-bottom: 32px; }
+
+    .faq h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 8px;
+      overflow: hidden;
+      transition: box-shadow 0.2s;
+    }
+
+    details[open] {
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    summary {
+      padding: 18px 24px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::after {
+      content: '+';
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+      font-weight: 300;
+      transition: transform 0.2s;
+    }
+
+    details[open] summary::after {
+      transform: rotate(45deg);
+    }
+
+    details .answer {
+      padding: 0 24px 18px;
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+      line-height: 1.7;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      padding-top: 48px;
+      border-top: 1px solid var(--border);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 500px) {
+      .page { padding: 48px 18px 80px; }
+      .header h1 { font-size: 1.6rem; }
+      .contact-card, details { padding: 24px; }
+      summary { padding: 16px 20px; }
+      details .answer { padding: 0 20px 16px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <!-- ━━ Header ━━ -->
+    <header class="header">
+      <img class="app-icon" src="AppIconPipe.png" alt="Pipe Slope Calculator icon">
+      <h1>Pipe Slope Calculator</h1>
+      <p class="tagline">Validate drainage pipe slopes against IPC, UPC &amp; NPC plumbing codes.</p>
+    </header>
+
+    <!-- ━━ Contact ━━ -->
+    <section class="contact-card">
+      <h2>Get in Touch</h2>
+      <p>Have a question, found a bug, or want to request a feature? We typically respond within 24&nbsp;hours.</p>
+      <a class="email-link" href="mailto:forthemcreation@gmail.com">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        forthemcreation@gmail.com
+      </a>
+    </section>
+
+    <!-- ━━ FAQ ━━ -->
+    <section class="faq">
+      <h2>Frequently Asked Questions</h2>
+
+      <details>
+        <summary>Which plumbing codes are supported?</summary>
+        <div class="answer">Pipe Slope Calculator validates slopes against three major code standards: the <strong>International Plumbing Code (IPC)</strong>, the <strong>Uniform Plumbing Code (UPC)</strong>, and the <strong>National Plumbing Code of Canada (NPC)</strong>. Each code has its own minimum slope requirements per pipe size.</div>
+      </details>
+
+      <details>
+        <summary>Can I switch between imperial and metric units?</summary>
+        <div class="answer">Yes. Tap the unit toggle to switch between imperial (inches, feet, in/ft) and metric (millimetres, metres, mm/m) at any time. Calculations are performed in imperial and converted for metric display, so results are consistent regardless of which unit system you use.</div>
+      </details>
+
+      <details>
+        <summary>What pipe sizes are available?</summary>
+        <div class="answer">The app supports 11 standard pipe sizes ranging from 1&frac14;" (DN&nbsp;32) up to 12" (DN&nbsp;300), covering the most common drainage pipe diameters used in residential and commercial plumbing.</div>
+      </details>
+
+      <details>
+        <summary>What does "code compliant" mean?</summary>
+        <div class="answer">When your entered slope meets or exceeds the minimum slope required by the selected plumbing code for your chosen pipe size, the app marks it as <strong>code compliant</strong>. If the slope is too shallow, the app will tell you the minimum required slope so you can adjust your installation.</div>
+      </details>
+
+      <details>
+        <summary>How does the slope measurement feature work?</summary>
+        <div class="answer">The app can use your device's built-in accelerometer to measure the angle of a surface in real time. Place your phone on or against the pipe, and the app reads the tilt. Motion data is processed entirely on your device and is never recorded or transmitted.</div>
+      </details>
+
+      <details>
+        <summary>Can I save and review past calculations?</summary>
+        <div class="answer">Yes. Every calculation is automatically saved to your history (up to the 50 most recent entries). You can review past results at any time, and clear individual entries or the entire history whenever you like.</div>
+      </details>
+
+      <details>
+        <summary>Does the app need an internet connection?</summary>
+        <div class="answer">No. Pipe Slope Calculator is fully offline. All plumbing code data and calculations are built into the app. No account, login, or network connection is required.</div>
+      </details>
+
+      <details>
+        <summary>Is my data private?</summary>
+        <div class="answer">Yes. All data stays entirely on your device. The app does not collect, transmit, or share any personal information. There are no analytics, tracking SDKs, or advertising frameworks. See our privacy policy for full details.</div>
+      </details>
+
+      <details>
+        <summary>The app crashed — what should I do?</summary>
+        <div class="answer">First, make sure you're running the latest version from the App Store. If the issue persists, please email us at <strong>forthemcreation@gmail.com</strong> with your device model and iOS version so we can investigate.</div>
+      </details>
+
+      <details>
+        <summary>How do I clear my calculation history?</summary>
+        <div class="answer">Open the History section and use <strong>Clear All</strong> to remove every entry, or swipe left on any individual calculation to delete it. Cleared data is permanently removed from your device.</div>
+      </details>
+    </section>
+
+    <!-- ━━ Footer ━━ -->
+    <footer>
+      <p>&copy; 2026 ForThemCreation. All rights reserved.</p>
+    </footer>
+
+  </div>
+</body>
+</html>
